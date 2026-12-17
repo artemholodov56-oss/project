@@ -1,0 +1,7 @@
+import { Link, useNavigate } from 'react-router-dom';
+import { Minus, Plus, Trash2 } from 'lucide-react';
+import { useCart } from '../context/CartContext';
+export default function Cart() {
+  const {items,change,remove,total}=useCart(); const navigate=useNavigate();
+  return <main className="wrap page"><span className="eyebrow">ВАШИ ПОКУПКИ</span><h1>Корзина</h1>{items.length===0?<div className="empty"><h2>Корзина пока пуста</h2><p>Добавьте товары из каталога.</p><Link className="button" to="/catalog">Перейти в каталог</Link></div>:<div className="cart-layout"><div>{items.map(item=><div className="cart-row" key={item.id}><div className="cart-thumb" style={{background:item.color}}>{item.emoji}</div><div className="cart-description"><b>{item.name}</b><span>{item.price.toLocaleString('ru-RU')} ₽ / шт.</span><div className="quantity"><button onClick={()=>change(item.id,item.quantity-1)}><Minus size={14}/></button>{item.quantity}<button onClick={()=>change(item.id,item.quantity+1)}><Plus size={14}/></button></div></div><b>{(item.price*item.quantity).toLocaleString('ru-RU')} ₽</b><button className="remove" onClick={()=>remove(item.id)}><Trash2 size={17}/></button></div>)}</div><aside className="summary"><h3>Ваш заказ</h3><div><span>Товаров</span><b>{items.reduce((s,x)=>s+x.quantity,0)}</b></div><div className="summary-total"><span>Итого</span><b>{total.toLocaleString('ru-RU')} ₽</b></div><button className="button full" onClick={()=>navigate('/checkout')}>Оформить заказ</button></aside></div>}</main>;
+}

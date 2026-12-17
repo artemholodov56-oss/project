@@ -1,0 +1,1 @@
+export default function About(){return <main className="wrap page"><span className="eyebrow">О НАС</span><h1>Растём вместе с вами</h1><p className="about-text">Garden Shop — учебный интернет-магазин садовых принадлежностей. Здесь собраны инструменты, семена, удобрения и товары для ухода за растениями. Наша идея — сделать заботу о саде простой и приятной.</p></main>}
